@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARAB ROLE RP</title>
+    <title>ARAB ROLE RP | SEASON 2</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -20,12 +20,11 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
         body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; padding: 10px; }
-        .mobile-container { width: 100%; max-width: 480px; min-height: 100vh; background-color: rgba(10, 5, 7, 0.98); padding: 16px; padding-bottom: 90px; position: relative; }
+        .mobile-container { width: 100%; max-width: 480px; min-height: 100vh; background-color: rgba(10, 5, 7, 0.98); padding: 16px; padding-bottom: 28px; position: relative; }
         
         /* الهيدر والقائمة */
         .navbar { display: flex; justify-content: space-between; align-items: center; background: rgba(20, 9, 12, 0.9); border: 1px solid var(--border-red); border-radius: 18px; padding: 12px 16px; position: sticky; top: 10px; z-index: 100; backdrop-filter: blur(10px); }
-        .brand-title { font-size: 1.1rem; font-weight: 900; color: #fff; }
-        .brand-title span { color: var(--primary-red); }
+        .brand-logo { width: 48px; height: 48px; display: block; object-fit: cover; border-radius: 12px; border: 1px solid var(--border-red); box-shadow: 0 0 12px var(--red-glow); }
         .menu-btn { background: transparent; border: none; color: var(--primary-red); font-size: 1.6rem; cursor: pointer; }
 
         .modal-overlay {
@@ -60,7 +59,35 @@
         }
         .modal-link:hover { background: rgba(255, 30, 70, 0.1); color: var(--primary-red); }
         .modal-link.active-link { background: var(--primary-red); color: #fff; box-shadow: 0 4px 15px var(--red-glow); }
+        .menu-heading { color: var(--text-sub); font-size: .82rem; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid var(--border-red); margin-bottom: 2px; }
+        .modal-link { border: 1px solid transparent; }
+        .modal-link.active-link { border-color: rgba(255,255,255,.12); transform: translateY(-1px); }
+        .modal-link:not(.active-link) { background: rgba(255,255,255,.025); }
+        .modal-link:not(.active-link):hover { border-color: var(--border-red); background: rgba(255,30,70,.10); }
+        .home-kicker { color: var(--text-sub); font-size: .78rem; margin: 8px 0 0; }
+        .hero-card { box-shadow: 0 12px 35px rgba(0,0,0,.22); }
+        .section-header h2 { display: inline-block; padding-bottom: 8px; border-bottom: 2px solid var(--primary-red); }
+        .page-section { animation: pageIn .28s ease; }
+        @keyframes pageIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
         
+
+        /* تصميم قسم التفعيل */
+        .activation-intro { padding: 25px 20px; background: linear-gradient(145deg, #1b0b11, #14090c); }
+        .activation-icon { width: 62px; height: 62px; margin: 0 auto 14px; display:grid; place-items:center; border-radius:18px; color:#fff; font-size:1.6rem; background:linear-gradient(135deg,#ff1e46,#9c102b); box-shadow:0 0 22px var(--red-glow); }
+        .activation-grid { display:grid; grid-template-columns:1fr; gap:12px; margin-bottom:16px; }
+        .activation-detail { display:flex; align-items:center; gap:13px; padding:16px; border:1px solid var(--border-red); border-radius:16px; background:linear-gradient(120deg,#1a0c11,#12090c); }
+        .activation-detail i { color:var(--primary-red); font-size:1.35rem; width:28px; text-align:center; }
+        .activation-detail span { color:var(--text-sub); font-size:.85rem; flex:1; }
+        .activation-detail strong { color:#fff; font-size:.9rem; text-align:left; }
+        .activation-steps { text-align:right; }
+        .activation-step { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border-red); }
+        .activation-step:last-child { border-bottom:0; }
+        .activation-step b { min-width:34px; height:34px; display:grid; place-items:center; border-radius:10px; background:rgba(255,30,70,.14); color:var(--primary-red); }
+        .activation-step p { color:var(--text-sub); font-size:.9rem; line-height:1.8; }
+        .activation-step strong { color:#fff; }
+        .activation-note { margin-bottom:16px; }
+        .activation-note p { line-height:1.9; }
+
         .page-section { display: none; margin-top: 20px; }
         .page-section.active { display: block; }
         .hero-card, .info-card, .founder-card { background: var(--bg-card); border: 1px solid var(--border-red); border-radius: 20px; padding: 20px; margin-bottom: 16px; text-align: center; }
@@ -91,27 +118,40 @@
             padding: 20px; color: var(--text-sub); font-size: 0.95rem; line-height: 1.8; text-align: right;
         }
 
-        /* القائمة السفلية */
-        .bottom-nav { display: flex; justify-content: space-around; background: rgba(20, 9, 12, 0.95); border-top: 1px solid var(--border-red); position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; padding: 10px 0; z-index: 99; backdrop-filter: blur(10px); }
-        .bottom-btn { background: transparent; border: none; color: var(--text-sub); font-size: 0.75rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
-        .bottom-btn i { font-size: 1.2rem; }
-        .bottom-btn.active { color: var(--primary-red); }
+
+        /* إضافات الموسم الثاني مع الحفاظ على التصميم الأصلي */
+        .season-badge { display: inline-block; margin: 0 auto 12px; padding: 6px 16px; border: 1px solid var(--border-red); border-radius: 30px; color: var(--primary-red); background: rgba(255,30,70,.08); font-weight: 900; letter-spacing: 2px; font-size: .8rem; }
+        .sector-card { background: var(--bg-card); border: 1px solid var(--border-red); border-radius: 18px; padding: 18px; margin-bottom: 13px; text-align: right; }
+        .sector-card h3 { color: var(--primary-red); font-size: 1.05rem; margin-bottom: 6px; }
+        .sector-card p { color: var(--text-sub); line-height: 1.8; font-size: .9rem; }
+        .partnership-list { list-style: none; text-align: right; margin-top: 12px; }
+        .partnership-list li { padding: 13px 10px; margin-bottom: 9px; background: rgba(255,30,70,.07); border: 1px solid var(--border-red); border-radius: 12px; color: var(--text-sub); }
+        .partnership-list i { color: var(--primary-red); margin-left: 8px; }
+        .security-card { background: linear-gradient(135deg, rgba(255,30,70,.13), var(--bg-card)); border: 1px solid var(--border-red); border-radius: 20px; padding: 22px; text-align: center; }
+        .security-card h3 { color: var(--primary-red); margin-bottom: 10px; }
+        .security-card p { color: var(--text-sub); line-height: 2; font-size: .92rem; }
+        .season-note { color: var(--primary-red); font-size: .8rem; font-weight: 800; margin-top: 12px; }
     </style>
 </head>
 <body>
     <div class="mobile-container">
         <header class="navbar">
-            <div class="brand-title">ARAB ROLE <span>RP</span></div>
+            <img class="brand-logo" src="data:image/jpeg;base64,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" alt="شعار السيرفر">
             <button class="menu-btn" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
         </header>
 
         <div class="modal-overlay" id="modalOverlay">
             <div class="menu-modal">
+                <div class="menu-heading"><i class="fa-solid fa-bars-staggered"></i> قائمة ARAB ROLE RP</div>
                 <a href="javascript:void(0)" class="modal-link active-link" onclick="switchTab('home')">الرئيسية</a>
                 <a href="javascript:void(0)" class="modal-link" onclick="switchTab('rules')">القوانين</a>
                 <a href="javascript:void(0)" class="modal-link" onclick="switchTab('store')">المتجر</a>
                 <a href="javascript:void(0)" class="modal-link" onclick="switchTab('servers')">السيرفرات</a>
                 <a href="javascript:void(0)" class="modal-link" onclick="switchTab('founders')">المؤسسين</a>
+                <a href="javascript:void(0)" class="modal-link" onclick="switchTab('sectors')">القطاعات المتاحة</a>
+                <a href="javascript:void(0)" class="modal-link" onclick="switchTab('partnership')">الشراكات</a>
+                <a href="javascript:void(0)" class="modal-link" onclick="switchTab('security')">الرقابة والأمان</a>
+                <a href="javascript:void(0)" class="modal-link" onclick="switchTab('activation')">التفعيل</a>
             </div>
         </div>
 
@@ -120,16 +160,17 @@
     <div class="hero-card">
         <!-- شعار السيرفر بمقاسات مربعة وصحيحة -->
         <div style="text-align: center; margin-bottom: 15px;">
-            <img src="c:\Users\اشواق\Pictures\Screenshots\لقطة شاشة 2026-10-29 153631.png" alt="ARAB ROLE RP Logo" style="width: 130px; height: 130px; border-radius: 12px; border: 2px solid var(--primary-red); box-shadow: 0 0 15px var(--red-glow); object-fit: cover;">
+            <img src="data:image/jpeg;base64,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" alt="ARAB ROLE RP Logo" style="width: 130px; height: 130px; border-radius: 12px; border: 2px solid var(--primary-red); box-shadow: 0 0 15px var(--red-glow); object-fit: cover;">
         </div>
 
+        <div class="season-badge">SEASON 02</div>
         <h1 class="hero-title">ARAB ROLE RP</h1>
-        <p style="color: var(--text-sub); font-size: 0.9rem; margin-bottom: 15px;">موقع عرب رول الرسمي اختصار الدس</p>
+        <p style="color: var(--text-sub); font-size: 0.9rem; margin-bottom: 15px;">الموقع الرسمي لسيرفر عرب رول — الموسم الثاني</p>
+        <p class="season-note">SEASON 2 • A NEW BEGINNING</p>
+        <p class="home-kicker"><i class="fa-solid fa-shield-halved" style="color:var(--primary-red)"></i> مجتمع الرول بلاي الرسمي — قوانين وقطاعات وأخبار السيرفر في مكان واحد</p>
         
         <!-- أزرار التواصل -->
         <a href="https://discord.gg/WP6aScCDa" target="_blank" class="btn-discord"><i class="fa-brands fa-discord"></i> السيرفر الرئيسي</a>
-        <a href="https://www.tiktok.com/@tih.tok.annar?r=is&_t=8Wp8j0x5V1A" target="_blank" class="btn-discord-secondary"><i class="fa-brands fa-tiktok"></i> تيك توك</a>
-        <a href="https://youtube.com/@phantomliferp-h2l?si=0dnw5x9iVq3K7n2z" target="_blank" class="btn-discord-dark"><i class="fa-brands fa-youtube"></i> يوتيوب</a>
     </div>
 </section>
 
@@ -262,17 +303,86 @@
             <div class="founder-card"><h3 style="color: var(--primary-red); font-weight: 900;">أبو احمد</h3><p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 5px;">اونر سيرفر عرب رول وعبد</p></div>
             <div class="founder-card"><h3 style="color: var(--primary-red); font-weight: 900;">أبو شمر</h3><p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 5px;">مسؤول برمجة عرب رول ورئاسي</p></div>
             <div class="founder-card"><h3 style="color: var(--primary-red); font-weight: 900;">ELEVEN</h3><p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 5px;">مشرف برمجة عرب رول FAUNDER</p></div>
-            <div class="founder-card"><h3 style="color: var(--primary-red); font-weight: 900;">BARQ</h3><p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 5px;">رئاسي وحبيب الكل</p></div>
+            <div class="founder-card"><h3 style="color: var(--primary-red); font-weight: 900;">بتار</h3><p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 5px;">أونر السيرفر ومسؤول الإدارة</p></div>
         </section>
 
-        <!-- القائمة السفلية -->
-        <div class="bottom-nav">
-            <button class="bottom-btn active" id="btn-home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
-            <button class="bottom-btn" id="btn-rules" onclick="switchTab('rules')"><i class="fa-solid fa-scroll"></i><span>القوانين</span></button>
-            <button class="bottom-btn" id="btn-store" onclick="switchTab('store')"><i class="fa-solid fa-store"></i><span>المتجر</span></button>
-            <button class="bottom-btn" id="btn-servers" onclick="switchTab('servers')"><i class="fa-solid fa-server"></i><span>السيرفرات</span></button>
-            <button class="bottom-btn" id="btn-founders" onclick="switchTab('founders')"><i class="fa-solid fa-crown"></i><span>المؤسسين</span></button>
-        </div>
+        <!-- القطاعات المتاحة -->
+        <section id="sectors" class="page-section">
+            <div class="section-header"><h2>القطاعات المتاحة</h2><p style="color:var(--text-sub);">اختر القطاع المناسب لك وتابع إعلانات الافتتاح والتقديم.</p></div>
+            <div class="sector-card"><h3><i class="fa-solid fa-shield-halved"></i> أمن الحدود</h3><p>قطاع مسؤول عن تنظيم الحدود ومتابعة المهام الأمنية داخل المدينة.</p></div>
+            <div class="sector-card"><h3><i class="fa-solid fa-star"></i> SWAT</h3><p>قطاع العمليات الخاصة والانضباط وتنفيذ المهام المخصصة له داخل الرول بلاي.</p></div>
+            <div class="sector-card"><h3><i class="fa-solid fa-car"></i> الشرطة</h3><p>قطاع حفظ النظام وتنظيم الحركة وتطبيق قوانين المدينة.</p></div>
+            <div class="sector-card"><h3><i class="fa-solid fa-kit-medical"></i> وزارة الصحة</h3><p>قطاع الخدمات الطبية والإسعافية والتعامل مع الحالات الطارئة.</p></div>
+            <div class="sector-card"><h3><i class="fa-solid fa-scale-balanced"></i> وزارة العدل</h3><p>قطاع الشؤون القانونية والقضايا والمحاكم داخل المدينة.</p></div>
+        </section>
+
+        <!-- شروط الشراكة -->
+        <section id="partnership" class="page-section">
+            <div class="section-header"><h2>شروط الشراكة</h2><p style="color:var(--text-sub);">شروط الشراكة — سيرفر عرب رول</p></div>
+            <div class="info-card">
+                <ul class="partnership-list">
+                    <li><i class="fa-solid fa-users"></i> الأعضاء: فوق 500.</li>
+                    <li><i class="fa-solid fa-signal"></i> الأون لاين: فوق 300.</li>
+                    <li><i class="fa-solid fa-check-circle"></i> السيرفر يكون محترم ومنظم.</li>
+                    <li><i class="fa-solid fa-user-plus"></i> يدخلون أقل شيء 10 إلى سيرفرنا.</li>
+                </ul>
+                <a href="https://discord.gg/WP6aScCDa" target="_blank" class="btn-discord"><i class="fa-brands fa-discord"></i> طلب شراكة عبر الديسكورد</a>
+            </div>
+        </section>
+
+        <!-- الرقابة وأمان الموقع -->
+        <section id="security" class="page-section">
+            <div class="section-header"><h2>الرقابة والأمان</h2></div>
+            <div class="security-card">
+                <h3><i class="fa-solid fa-shield-halved"></i> الرقابة تحرص على أمان الموقع وبرمجته</h3>
+                <p>تتابع الرقابة سلامة الموقع وجودة برمجته، وتحرص على مراجعة الروابط والمحتوى ومعالجة المشكلات التقنية للمحافظة على تجربة آمنة ومنظمة لزوار موقع عرب رول.</p>
+            </div>
+        </section>
+
+
+        <!-- مواعيد التفعيل -->
+        <section id="activation" class="page-section">
+            <div class="section-header">
+                <h2>التفعيل في عرب رول</h2>
+                <p style="color:var(--text-sub); margin-top:8px;">كل ما تحتاج معرفته قبل دخول المقابلة الصوتية</p>
+            </div>
+            <div class="info-card activation-intro">
+                <div class="activation-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                <h3 style="color:var(--primary-red); margin-bottom:8px;">التفعيل صوتي</h3>
+                <p style="color:var(--text-sub); line-height:1.9;">يتم التفعيل عن طريق مقابلة صوتية مع فريق التفعيل داخل الديسكورد. ادخل إلى السيرفر وانتظر موعد التفعيل، ثم اتبع تعليمات المسؤول.</p>
+            </div>
+            <div class="activation-grid">
+                <div class="activation-detail">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>وقت التفعيل</span>
+                    <strong>من 9:00 إلى 9:15</strong>
+                </div>
+                <div class="activation-detail">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>أيام التفعيل</span>
+                    <strong>الأربعاء • الخميس • الجمعة</strong>
+                </div>
+                <div class="activation-detail">
+                    <i class="fa-solid fa-microphone"></i>
+                    <span>طريقة التفعيل</span>
+                    <strong>مقابلة صوتية</strong>
+                </div>
+            </div>
+            <div class="info-card activation-steps">
+                <h3 style="margin-bottom:14px;"><i class="fa-solid fa-list-check" style="color:var(--primary-red);"></i> كيف أتفعل؟</h3>
+                <div class="activation-step"><b>01</b><p>ادخل إلى <strong>السيرفر الرئيسي</strong> في الديسكورد.</p></div>
+                <div class="activation-step"><b>02</b><p>تأكد من دخولك في الوقت المحدد للتفعيل.</p></div>
+                <div class="activation-step"><b>03</b><p>ادخل الروم الصوتي المخصص للتفعيل أو انتظر توجيه الإدارة.</p></div>
+                <div class="activation-step"><b>04</b><p>استمع إلى أسئلة مسؤول التفعيل وأجب بوضوح واحترام.</p></div>
+                <div class="activation-step"><b>05</b><p>بعد اجتياز المقابلة، اتبع تعليمات الإدارة لاستكمال دخولك.</p></div>
+            </div>
+            <div class="security-card activation-note">
+                <h3><i class="fa-solid fa-circle-info"></i> تنبيهات مهمة</h3>
+                <p>احرص على استخدام مايك واضح، والالتزام بالهدوء واحترام مسؤول التفعيل. لا يعني دخولك وقت التفعيل ضمان قبولك؛ يجب إكمال المقابلة واتباع أنظمة السيرفر.</p>
+            </div>
+            <a href="https://discord.gg/WP6aScCDa" target="_blank" class="btn-discord"><i class="fa-brands fa-discord"></i> دخول السيرفر والاستعداد للتفعيل</a>
+        </section>
+
     </div>
 
     <script>
@@ -283,15 +393,16 @@
         modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('active'); });
 
         function switchTab(tabId) {
+            // إظهار القسم المختار فقط
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
-            document.querySelectorAll('.bottom-btn').forEach(btn => btn.classList.remove('active'));
-            
             const targetSec = document.getElementById(tabId);
-            if(targetSec) targetSec.classList.add('active');
-            
-            const targetBtn = document.getElementById('btn-' + tabId);
-            if(targetBtn) targetBtn.classList.add('active');
-            
+            if (targetSec) targetSec.classList.add('active');
+
+            // تلوين الخيار الحالي بالأحمر حتى بعد إغلاق القائمة وفتحها مجدداً
+            document.querySelectorAll('.modal-link').forEach(link => link.classList.remove('active-link'));
+            const selectedLink = document.querySelector(`.modal-link[onclick="switchTab('${tabId}')"]`);
+            if (selectedLink) selectedLink.classList.add('active-link');
+
             modalOverlay.classList.remove('active');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
